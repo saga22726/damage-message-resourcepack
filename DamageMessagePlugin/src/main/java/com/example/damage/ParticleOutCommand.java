@@ -6,12 +6,16 @@ import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 /** Spawns a vanilla particle type on the surface of an ellipsoid. */
-public final class ParticleOutCommand implements CommandExecutor {
+public final class ParticleOutCommand implements CommandExecutor, TabCompleter {
     private static final int DEFAULT_COUNT = 100;
     private static final int MAX_COUNT = 5000;
     private static final double GOLDEN_ANGLE = Math.PI * (3.0 - Math.sqrt(5.0));
@@ -64,6 +68,27 @@ public final class ParticleOutCommand implements CommandExecutor {
             sender.sendMessage(exception.getMessage());
         }
         return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        String input = args[args.length - 1].toLowerCase(Locale.ROOT);
+        if (args.length == 1) {
+            boolean namespaced = input.startsWith("minecraft:");
+            String prefix = namespaced ? input.substring("minecraft:".length()) : input;
+            return java.util.Arrays.stream(Particle.values())
+                    .filter(particle -> particle.getDataType() == Void.class)
+                    .map(particle -> particle.name().toLowerCase(Locale.ROOT))
+                    .filter(name -> name.startsWith(prefix))
+                    .map(name -> namespaced ? "minecraft:" + name : name)
+                    .collect(Collectors.toList());
+        }
+        if (args.length == 10) {
+            return List.of("force", "normal").stream()
+                    .filter(mode -> mode.startsWith(input))
+                    .collect(Collectors.toList());
+        }
+        return new ArrayList<>();
     }
 
     private boolean isValidArgumentCount(int length) {
