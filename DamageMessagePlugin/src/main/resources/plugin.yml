@@ -1,5 +1,5 @@
 name: DamageMessagePlugin
-version: 2.1.0
+version: 2.1.3
 main: com.example.damage.DamageMessagePlugin
 api-version: "1.21"
 author: saga22726
