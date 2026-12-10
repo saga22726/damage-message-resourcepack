@@ -8,6 +8,9 @@ permissions:
   damagemodify.use:
     description: 使用血量治療與傷害指令
     default: op
+  damageparticle.use:
+    description: 使用粒子指令
+    default: op
 
 commands:
   healhp:
@@ -39,3 +42,8 @@ commands:
     description: 造成目標當前生命值百分比傷害
     usage: "/damagecurrent <目標> <百分比> <physical|magic> [by <傷害源>]"
     permission: damagemodify.use
+
+  particleOut:
+    description: 在粒子區域外緣以球面排列生成原版粒子
+    usage: "/particleOut <粒子> [x y z] [dx dy dz] [速度] [數量] [force|normal]"
+    permission: damageparticle.use
